@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#12141A</color>
+    <color name="surface">#1B1F28</color>
+    <color name="line">#2C323F</color>
+    <color name="text">#ECE8E1</color>
+    <color name="muted">#9B9CA6</color>
+    <color name="alarm">#FF4A3D</color>
+    <color name="alarm_deep">#5A1712</color>
+    <color name="alarm_deep_bright">#8A2018</color>
+    <color name="ok">#5FD3A0</color>
+    <color name="launcher_bg">#12141A</color>
+</resources>
