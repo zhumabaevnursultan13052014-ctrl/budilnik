@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Не замолчит, пока не сфотографируешь предмет"
+            android:text="Не замолчит, пока не сфотографируешь предмет. Создатель: Жумабаев Нурсултан"
             android:textColor="@color/muted"
             android:textSize="14sp" />
 
