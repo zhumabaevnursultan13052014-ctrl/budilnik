@@ -24,6 +24,12 @@ object Prefs {
         sp(c).edit().putBoolean("daily", v).apply()
     }
 
+    /** Дни недели как биты: 0 = понедельник ... 6 = воскресенье. По умолчанию все дни. */
+    fun days(c: Context): Int = sp(c).getInt("days", 127)
+    fun setDays(c: Context, v: Int) {
+        sp(c).edit().putInt("days", v).apply()
+    }
+
     fun melody(c: Context): Int = sp(c).getInt("melody", 0)
     fun setMelody(c: Context, v: Int) {
         sp(c).edit().putInt("melody", v).apply()

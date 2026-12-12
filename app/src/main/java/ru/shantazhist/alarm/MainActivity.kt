@@ -14,6 +14,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.SeekBar
@@ -33,6 +34,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var timeText: TextView
     private lateinit var dailySwitch: SwitchCompat
+    private lateinit var daysRow: LinearLayout
+    private val dayViews = ArrayList<TextView>()
     private lateinit var nextText: TextView
     private lateinit var setBtn: Button
     private lateinit var cancelBtn: Button
@@ -70,6 +73,7 @@ class MainActivity : AppCompatActivity() {
 
         timeText = findViewById(R.id.timeText)
         dailySwitch = findViewById(R.id.dailySwitch)
+        daysRow = findViewById(R.id.daysRow)
         nextText = findViewById(R.id.nextText)
         setBtn = findViewById(R.id.setBtn)
         cancelBtn = findViewById(R.id.cancelBtn)
@@ -85,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         clearHistoryBtn = findViewById(R.id.clearHistoryBtn)
 
         timeText.setOnClickListener { pickTime() }
+        buildDays()
         dailySwitch.isChecked = Prefs.daily(this)
         dailySwitch.setOnCheckedChangeListener { _, v ->
             Prefs.setDaily(this, v)
@@ -162,6 +167,44 @@ class MainActivity : AppCompatActivity() {
             // служба не работает, а звонок числится активным: закрываем запись
             Ring.finish(this, "timeout")
             refreshHistory()
+        }
+    }
+
+    private fun buildDays() {
+        val names = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
+        daysRow.removeAllViews()
+        dayViews.clear()
+        for (i in 0 until 7) {
+            val tv = TextView(this)
+            tv.text = names[i]
+            tv.gravity = android.view.Gravity.CENTER
+            tv.textSize = 14f
+            val lp = LinearLayout.LayoutParams(0, 110, 1f)
+            lp.marginEnd = if (i < 6) 6 else 0
+            tv.layoutParams = lp
+            tv.setOnClickListener {
+                var d = Prefs.days(this) xor (1 shl i)
+                if (d and 127 == 0) {
+                    Toast.makeText(this, "Выбери хотя бы один день", Toast.LENGTH_SHORT).show()
+                    d = Prefs.days(this)
+                }
+                Prefs.setDays(this, d)
+                if (Prefs.enabled(this)) Scheduler.schedule(this)
+                refreshDays()
+                refreshAlarm()
+            }
+            daysRow.addView(tv)
+            dayViews.add(tv)
+        }
+        refreshDays()
+    }
+
+    private fun refreshDays() {
+        val d = Prefs.days(this)
+        for ((i, tv) in dayViews.withIndex()) {
+            val on = (d shr i) and 1 == 1
+            tv.setBackgroundColor(ContextCompat.getColor(this, if (on) R.color.alarm else R.color.line))
+            tv.setTextColor(ContextCompat.getColor(this, if (on) R.color.bg else R.color.muted))
         }
     }
 
